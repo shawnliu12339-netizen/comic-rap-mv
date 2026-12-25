@@ -58,7 +58,7 @@ python3   <skill>/scripts/make_audio.py <project>  # → audio/timeline.json + a
 ### Step 4 · 写分幕 `build_comic.py`
 - 打开 `<project>/build_comic.py`：CSS、`disp/mascot/mwrap/paper/ribbon/stamp/burst/block`、图标 SVG、`build_scene`、JS 全部现成，**只改 `panels` 列表**（每句歌词一幕，底色 `red/black/cream` 交替不连用）。
 - 每幕结构：`disp` 大标题（≤5 汉字或 ≤7 数字/字母，唯一锚点）+ 1 个主视觉（`paper` 纸卡 或 图标 SVG 或 `mwrap` 机器人）+ 可选 1 条 `ribbon` + 1 个 `stamp`/`burst` 贴纸 + 顶部 `tag` 章节标签。
-- API 细节：`references/components.md`；美学参数（色板/版式/动效）：`references/style-system.md`；**完整 24 幕可运行样例**：`<skill>/assets/example-nanao/build_comic.py`（南澳岛路线篇，遇 Travel/路线/清单类主题可直接参考其分幕套路）。
+- API 细节：`references/components.md`；美学参数（色板/版式/动效）：`references/style-system.md`；**完整 24 幕样例**：`<skill>/assets/example-nanao/panels.py`（南澳岛路线篇的 24 段 `panels.append(...)`，整段替换模板 panels 段即可；路线/清单类主题可直接参考其分幕套路）。
 - 构建：`python3 <project>/build_comic.py` → `<project>/comic-video.html`。
 
 ### Step 5 · 逐幕质检（必做）
@@ -99,7 +99,7 @@ python3 <skill>/scripts/encode.py <project>   # MP4 + 封面 + verify/v_*.jpg（
 | `scripts/preview.py` / `render.py` / `encode.py` | 静帧质检 / 逐帧渲染 / ffmpeg 编码 + 封面 + verify 帧 |
 | `scripts/_browser.py` | Chrome 探测与 Playwright 启动（共用） |
 | `assets/template/` | `build_comic.py`（3 幕 demo）+ `content.json`（3 句 demo） |
-| `assets/example-nanao/` | 南澳岛 24 幕完整样例：`build_comic.py` + `content.json` + `timeline.json` |
+| `assets/example-nanao/` | 南澳岛 24 幕样例：`panels.py`（24 幕 panels 片段）+ `content.json`（24 句歌词 / b_bold / sfx） |
 | `references/style-system.md` | 色板、三种底色、1080×1920 版式、组件视觉、字体、动效、封面 |
 | `references/components.md` | 每个 helper / 图标 / CSS 类 / `panels` / `b_bold` 的签名与用法 |
 | `references/audio-pipeline.md` | 歌词写法、TTS 读音对照、时间轴公式、BGM 编排、SFX、电平 |
